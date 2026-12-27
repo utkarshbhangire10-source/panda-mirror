@@ -1,0 +1,9 @@
+[project]
+name = "panda-mirror"
+version = "0.1.0"
+description = "An offline-capable desktop frontend for Android mirroring with bundled scrcpy and ADB."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pyinstaller]
+spec = "panda_mirror.spec"
