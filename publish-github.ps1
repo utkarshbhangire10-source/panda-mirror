@@ -374,7 +374,7 @@ $remoteCommit = (& gh api "repos/$owner/$repositoryName/commits/main" --jq .sha)
 if ($LASTEXITCODE -ne 0 -or $remoteCommit.Trim() -ne (& git rev-parse HEAD).Trim()) {
     throw 'GitHub main branch does not match the local commit after push.'
 }
-$remoteTree = @(& gh api "repos/$owner/$repositoryName/git/trees/$($remoteCommit.Trim())?recursive=1" --jq '.tree[].path')
+$remoteTree = @(& gh api "repos/$owner/$repositoryName/git/trees/$($remoteCommit.Trim())?recursive=1" --jq '.tree[] | select(.type == "blob") | .path')
 if ($LASTEXITCODE -ne 0) {
     throw 'Push completed, but GitHub file-tree verification failed.'
 }
